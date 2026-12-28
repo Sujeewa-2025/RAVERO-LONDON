@@ -15,7 +15,7 @@ self.onfetch=e=>{
  const key=keys.get(id)||await new Promise(resolve=>{const prev=pending.get(id);pending.set(id,k=>{prev?.(k);resolve(k)});client.postMessage('key');setTimeout(()=>resolve(null),2500)})
  if(!key)throw Error()
  const aad=new TextEncoder().encode(file),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',aad)),x=>x.toString(16).padStart(2,'0')).join('')
- const raw=new Uint8Array(await (await fetch(base+hash+'.bin?v=2')).arrayBuffer())
+ const raw=new Uint8Array(await (await fetch(base+hash+'.bin?v=3')).arrayBuffer())
  const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12),additionalData:aad},key,raw.slice(12))
  return new Response(bytes,{headers:{'Content-Type':type,'Cache-Control':'no-store'}})
  }catch{return new Response('',{status:403})}
