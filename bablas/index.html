@@ -3,14 +3,15 @@
 <form><b>RAVERO</b><small>LONDON</small><i>● ━ ●</i><h1>Private preview</h1><p>Prepared exclusively for BABLAS</p><input aria-label="Preview password" type=password required placeholder="Password" autocomplete=current-password><button>Enter the collection →</button><output role=status></output></form>
 <script>
 const form=document.querySelector('form'),statusBox=document.querySelector('output'),field=document.querySelector('input')
+navigator.serviceWorker?.register('./viewer.js?v=5').catch(()=>{});["13bfc14aa0ee23945e87b357f1078ff2b811984b19fa8f10f1a9deb61925bc2e.bin","040db052cbacf89b009d7ed5d3eb5398b570bb92cd7eef17172cd7622602afe1.bin","da2116335388d8f34401106dcac9f8bd8da0869a1d845036866f315efd0b25b2.bin","9ce0d2ec9de080728d2421ab14f27186c2a51d9d1881ca63df5e3227ec8bd7f7.bin"].forEach(url=>fetch(url).then(r=>r.arrayBuffer()).catch(()=>{}));
 form.onsubmit=async e=>{
  e.preventDefault();statusBox.textContent='Opening your preview…'
  try{
  const sw=navigator.serviceWorker
- await sw.register('./viewer.js?v=4');await sw.ready
- if(!sw.controller)await new Promise(resolve=>sw.addEventListener('controllerchange',resolve,{once:true}))
+ await sw.register('./viewer.js?v=5');await sw.ready
+ if(!sw.controller?.scriptURL.endsWith("viewer.js?v=5"))await new Promise(resolve=>sw.addEventListener('controllerchange',resolve,{once:true}))
  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(field.value),'PBKDF2',false,['deriveKey'])
- const salt=await (await fetch('salt.bin?v=4')).arrayBuffer()
+ const salt=await (await fetch('salt.bin?v=5')).arrayBuffer()
  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt'])
  const send=()=>sw.controller.postMessage({key})
  send()
