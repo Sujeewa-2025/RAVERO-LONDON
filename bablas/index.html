@@ -16,7 +16,18 @@ form.onsubmit=async e=>{
  send()
  const res=await fetch('index.html?unlock')
  if(!res.ok){statusBox.textContent='Unable to unlock. Please check the password.';return}
- const html=await res.text();field.value=''
+ // Chrome can leave declarative shadow templates inert under document.write.
+ const hydrate = `<script>
+ for (const template of document.querySelectorAll('template[shadowrootmode="open"]')) {
+   const host=template.parentElement
+   if (!host.shadowRoot) {
+     host.attachShadow({mode:'open'}).append(template.content)
+     template.remove()
+   }
+ }
+ <\/script>`
+ const html=(await res.text()).replace(/<template shadowrootmode="open">[\s\S]*?<\/template>/g, section=>section+hydrate)
+ field.value=''
  document.open();sw.addEventListener('message',e=>{if(e.data==='key')send()});document.write(html);document.close()
  }catch{statusBox.textContent='Please open this link in a browser with service workers enabled.'}
 }
