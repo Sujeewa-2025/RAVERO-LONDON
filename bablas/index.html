@@ -1,0 +1,23 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=robots content="noindex,nofollow,noarchive"><meta name=viewport content="width=device-width,initial-scale=1"><title>RAVERO London | Private preview</title>
+<style>*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100svh;background:radial-gradient(ellipse at top,#251716,#090909 65%);color:ivory;font:16px Arial}form{width:min(88%,390px);text-align:center}b{font:26px Georgia;letter-spacing:.23em}small{display:block;font:10px Arial;letter-spacing:.48em;margin:8px 0 55px}i{color:#e64534;letter-spacing:4px}h1{font:40px Georgia;margin:20px 0 10px}p{color:#ccc;margin:0 0 32px}input,button{width:100%;font:inherit;padding:16px;color:white;background:#121212;border:1px solid #666}button{margin-top:12px;background:#aa2426;border:0;cursor:pointer}output{display:block;margin:20px 0}</style>
+<form><b>RAVERO</b><small>LONDON</small><i>● ━ ●</i><h1>Private preview</h1><p>Prepared exclusively for BABLAS</p><input aria-label="Preview password" type=password required placeholder="Password" autocomplete=current-password><button>Enter the collection →</button><output role=status></output></form>
+<script>
+const form=document.querySelector('form'),statusBox=document.querySelector('output'),field=document.querySelector('input')
+form.onsubmit=async e=>{
+ e.preventDefault();statusBox.textContent='Opening your preview…'
+ try{
+ const sw=navigator.serviceWorker
+ await sw.register('./viewer.js');await sw.ready
+ if(!sw.controller)await new Promise(resolve=>sw.addEventListener('controllerchange',resolve,{once:true}))
+ const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(field.value),'PBKDF2',false,['deriveKey'])
+ const salt=await (await fetch('salt.bin')).arrayBuffer()
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt'])
+ const send=()=>sw.controller.postMessage({key})
+ send()
+ const res=await fetch('index.html?unlock')
+ if(!res.ok){statusBox.textContent='Unable to unlock. Please check the password.';return}
+ const html=await res.text();field.value=''
+ document.open();sw.addEventListener('message',e=>{if(e.data==='key')send()});document.write(html);document.close()
+ }catch{statusBox.textContent='Please open this link in a browser with service workers enabled.'}
+}
+</script></html>
