@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1328 590" preserveAspectRatio="none">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#ffe6bd" stop-opacity="0"/><stop offset=".56" stop-color="#ffe6bd"/><stop offset="1" stop-color="#ffc178" stop-opacity="0"/></linearGradient></defs>
+<path d="M420 65 Q243 317 300 435 Q340 516 480 588" stroke="url(#g)" fill="none" opacity=".68"/><circle cx="300" cy="435" r="4" fill="#fff0cb"/><text x="306" y="208" fill="#e3d4bf" font-family="Arial" font-size="11" letter-spacing="3">0° GREENWICH</text></svg>

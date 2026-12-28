@@ -1,0 +1,15 @@
+#aura #editionPhoto{width:min(42vw,49svh,590px)}
+#chronos #zoomWatch[aria-pressed=false] #face:has(.orange,.blue,.black){width:min(94%,48svh,560px)}
+/* Equal 560px windows around each complete watch in the 1774px studio photograph. */
+:is(#editionPhoto,#zoomWatch[aria-pressed=false]) .trio:is(.orange,.black,.blue){
+ aspect-ratio:560/887;
+ background: url(aura-frontal.png) var(--crop) center / 316.785714% auto no-repeat;
+ mask-image:none;
+}
+.trio.orange{--crop:3.295%}
+.trio.black{--crop:50.247%}
+.trio.blue{--crop:97.694%}
+@media(max-width:760px){
+ #aura #editionPhoto{width:min(85vw,31svh)}
+ #chronos #zoomWatch[aria-pressed=false] #face:has(.orange,.blue,.black){width:min(89%,27svh)}
+}

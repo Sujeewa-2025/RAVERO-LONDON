@@ -1,0 +1,157 @@
+main #signal{height:555svh;background:#030405;padding:0}
+.sequence{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:55% 45%;align-items:center}
+.dialStage{display:grid;place-items:center;height:100%;overflow:hidden;mask-image:linear-gradient(90deg,black 67%,transparent),linear-gradient(0deg,transparent,black 18% 82%,transparent);mask-composite:intersect}
+.dialArt{width:min(56vw,101svh);aspect-ratio:1240/1540;position:relative;grid-area:1/1;translate:0 -6%;transform-origin:50% 55%}
+.navy,.ivory,.pulse{position:absolute;inset:0}
+.navy{background:url(midnight.png) left 0 top 0/106.61% auto; background-position-y:16.5%}
+.ivory{background:url(champagne.png) left top/132.1% auto;opacity:0}
+.pulse{top:55%;bottom:auto;left:36.6%;right:36.6%;display:flex;align-items:center;justify-content:space-between;translate:0 -50%;scale:1.17}
+.pulse i{width:14.6%;aspect-ratio:1;border-radius:100px;background:linear-gradient(#ff9595,#ff162b 26%,#bf0011);box-shadow:0 0 20px #ff122a88}
+.pulse i:nth-child(2){width:45%;aspect-ratio:3.6}
+.lines{position:relative;text-align:left;margin-right:6vw}
+.lines>small{position:absolute;bottom:21svh;color:#f3515d;font:600 12px Arial;letter-spacing:.28em;text-transform:uppercase}
+#signal .lines p{position:absolute;top:0;translate:0 -50%;font:normal min(4.5vw,8svh)/1.08 Georgia;letter-spacing:-.045em;opacity:0;color:#fff9ef}
+#signal .lines p:first-of-type{opacity:1}
+.lines em{color:#ff515a}
+.lines em:only-child:not(:last-child){display:block}
+#signal .lines p:nth-of-type(5){font-size:min(3.7vw,7svh)}
+.lines p:nth-of-type(5) em,.lines p:nth-of-type(6) em{display:block;margin-top:.4em;font-size:.79em}
+#signal .lines .name{letter-spacing:.09em;text-align:center}
+.name b{font-weight:400;color:#f32739}
+.lines .name small{display:block;font:normal .26em Arial;letter-spacing:.62em;margin-top:.8em}
+#shop:not(.lady) .curation{display:block;text-align:center}
+#shop:not(.lady) .curation>span{justify-content:center}
+.curation>span:after{content:"";width:32px;height:1px;background:currentColor}
+#shop:not(.lady) #heading{margin:12px auto 0;max-width:none;width:100%}
+body #footer p{margin-inline:auto}
+#behind .take:nth-child(3) p{max-width:20ch;text-wrap:balance}
+#behind .take:nth-child(3) em{display:inline-block;font-size:.73em;color:#eee3d5;margin-top:.4em}
+@media(min-width:761px){
+#behind .take:nth-child(3){display:grid;grid-template-columns:56% 44%;text-align:left}
+#behind .dial-detail{width:100%;aspect-ratio:1;background-size:380% auto;background-position:16% 66%;mask-image:radial-gradient(ellipse,black 34%,transparent 72%)}
+#behind .take:nth-child(3) p{font-size:4.4vw;margin-right:5vw}
+}
+@media(max-width:760px){
+body main .hero:has(source[media]){--photo:min(91vw,calc(68svh - 130px));padding:var(--photo) 6% 14px!important}
+body main .hero:has(source[media]) img{top:calc(var(--photo)*.46)!important;mask-image:linear-gradient(black calc(50% + var(--photo)*.24),transparent calc(50% + var(--photo)*.54))!important}
+body main .hero h1{font-size:min(11.5vw,6.9svh);line-height:1.01;margin:0 0 2svh}
+body main .hero .actions{margin:0}
+body main .hero .actions a.btn.solid[href="#aura"]{min-height:48px}
+.sequence{display:block}
+.dialStage{height:58%;mask-image:linear-gradient(transparent,black 12% 72%,transparent)}
+.dialArt{width:min(103vw,63svh)}
+.lines{text-align:center;margin:0 5%;top:18%}
+.lines>small{bottom:14svh;left:0;width:100%;font-size:10px}
+#signal .lines p{width:100%;font-size:min(10vw,6svh)}
+#signal .lines p:nth-of-type(5){font-size:min(8.4vw,5svh)}
+.curation em{display:block}
+#chronos.auraPage .auraGallery[data-view="0"] #zoomWatch[aria-pressed=false] #face{scale:1.11}
+body #signatureBar .sigRow{height:56px}
+#chronos.auraPage #auraTimer{margin-inline:-4vw;padding:0}
+}
+@media(max-width:760px) and (orientation:portrait) and (min-height:521px) and (prefers-reduced-motion:no-preference){
+#chronos #auraCloser .macroScene{top:13svh;grid-template-rows:minmax(0,1fr) 91px;gap:1svh;padding-bottom:52px}
+#chronos #auraCloser .macroPhoto{max-height:min(62svh,118vw);width:min(88vw,57svh);background-size:400% auto;background-repeat:no-repeat}
+#chronos #auraCloser .macroNav{bottom:calc(var(--aura-clear) + 6px)}
+#chronos #auraCloser .macroCopy p{line-height:1.3}
+}
+@media(prefers-reduced-motion:reduce){
+main #signal,.sequence{height:auto;position:relative}
+.sequence{display:block}
+.dialStage{height:45svh;position:sticky;top:0;background:#030405;z-index:1;mask-image:none}
+.dialArt{width:min(80vw,50svh)}
+.pulse{display:none}
+.lines{margin:0;text-align:center}
+#signal .lines p,.lines>small{position:static;display:block;opacity:1;translate:none;padding:9svh 6vw}
+}
+.dialStage{grid-template-rows:100%;grid-template-columns:100%}
+.teaser{pointer-events:none}
+#moment-menu p{text-wrap:balance}
+.pulse{left:33.95%;right:33.95%;scale:1;top:54.9%}
+.pulse i{width:15%}
+@media(max-width:760px){
+#moment-cards{grid-template-columns:1fr}
+#moment-cards .m-card{aspect-ratio:1.08}
+#moment-cards .m-text{font-size:7vw}
+#moment-cards .m-text small{font-size:11px}
+#moment-cards .m-arrow{font-size:22px}
+html{overflow-x:clip}
+#chronos.auraPage{--aura-clear:calc(57px + env(safe-area-inset-bottom))}
+}
+@media(max-width:760px) and (orientation:portrait) and (min-height:521px) and (prefers-reduced-motion:no-preference){
+#chronos #auraCloser .macroPin{height:100svh;padding-top:2svh}
+#chronos #auraCloser .macroScene{top:12svh;bottom:var(--aura-clear)}
+#chronos #auraCloser .macroNav{bottom:calc(var(--aura-clear) + 3px)}
+}
+#chronos.auraPage #auraCloser{padding:0}
+@media(max-width:760px) and (orientation:portrait) and (min-height:521px) and (prefers-reduced-motion:no-preference){
+#chronos #auraCloser .macroPhoto{max-width:100%}
+}
+@media(min-width:761px) and (min-height:521px) and (prefers-reduced-motion:no-preference){
+#chronos #auraCloser .macroPhoto{height:min(74svh,44vw)}
+}
+@media(max-width:760px){.lines>small{bottom:15svh}}
+@media(min-width:761px){
+#behind .take:nth-child(3) .dial-detail{background:url(midnight.png) left 47%/106.6% auto no-repeat;mask-image:radial-gradient(ellipse,black 38%,transparent 71%)}
+}
+#signal .lines p:not(.name),#behind .take p,#behind .take h2,#moment-menu h2,#moment-menu .m-text,#shop:not(.lady) #heading{
+letter-spacing:normal;word-spacing:.035em;line-height:1.18;font-weight:400}
+#signal .lines p:not(.name){font-size:min(3.92vw,7.3svh)}
+#signal .lines p:nth-of-type(5){font-size:min(3.3vw,6.4svh)}
+#signal .lines p.name{width:100%;text-align:center;white-space:nowrap}
+.name span i{font-style:normal;display:inline-block;vertical-align:baseline}
+.lines .name small{text-transform:uppercase}
+.lines>small{bottom:17svh}
+#behind .take:nth-child(3) p{font-size:min(4vw,7svh)}
+#behind .take:nth-child(4) h2{font-size:min(7vw,11svh)}
+#behind .take:nth-child(2) p{font-size:min(3.7vw,6svh)}
+@media(max-width:760px) and (orientation:portrait){
+body main .hero:has(source[media]){min-height:calc(100dvh - 68px);display:flex;align-items:center;justify-content:center;--photo:min(120vw,calc(68dvh - 135px))}
+body main .hero>div{width:100%;text-align:center}
+body main .hero h1{font-size:min(10.8vw,6.6svh);letter-spacing:-.012em;line-height:1.08;margin-bottom:2.6svh}
+body main .hero:has(source[media]) img{top:calc(var(--photo)*.49)!important}
+#signal .lines p:not(.name){font-size:min(8.3vw,5.3svh)}
+#signal .lines p:nth-of-type(5){font-size:min(7.4vw,4.6svh)}
+#signal .lines p:nth-of-type(5) em{margin-top:.65em}
+#behind .take:nth-child(2) p{font-size:min(6.3vw,3.8svh);line-height:1.29}
+#behind .take:nth-child(3) p{font-size:min(8.5vw,5svh);margin:0 auto;padding:0 5vw}
+#behind .take:nth-child(3) .dial-detail{width:100%;height:49svh;background:url(midnight.png) left 48%/106.6% auto no-repeat;mask-image:linear-gradient(transparent,black 22% 75%,transparent)}
+#behind .take:nth-child(4) h2{font-size:10vw}
+#moment-menu{padding-top:16px}
+#moment-menu h2{font-size:7.6vw;margin:12px 0 6px}
+#moment-menu p{margin:0 auto 18px}
+#shop:not(.lady){padding-bottom:16px}
+#moment-cards .m-card{aspect-ratio:auto;height:min(110vw,calc(50svh - 79px))}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+#signal .lines{top:calc(18% - var(--isolated,0)*17%)}
+#signal .lines>small{bottom:13svh}
+#signal .dialArt{translate:0 calc(-6% + var(--isolated,0)*5%)}
+}
+#signal .lines>small{font:600 clamp(14px,1.18vw,20px)/1.25 Arial;color:#ff6370;letter-spacing:.19em}
+#signal .lines p.explain{font-size:min(2.64vw,4.7svh);line-height:1.34}
+.explain strong,.explain em{display:block}
+.explain strong{font-weight:400;font-size:1.42em;margin-bottom:.21em}
+.explain em{margin-top:.25em;font-size:.88em}
+.wristTrack{display:none}
+#chronos.auraPage .wristTrack{display:block}
+@media(prefers-reduced-motion:no-preference){
+#chronos.auraPage .wristTrack{height:278svh}
+#chronos.auraPage #auraLife{position:sticky;top:0;margin:0 auto;height:100svh;box-sizing:border-box;padding:2svh 4% 10svh;grid-template-columns:1fr min(46%,56svh)}
+}
+@media(max-width:760px){
+body main #aura.signature #editionPhoto{width:min(34svh,78vw);margin:8px auto}
+#aura.signature .choices{margin:14px 0}
+#signal .lines p.explain{font-size:min(5.85vw,3.65svh)}
+#signal .lines>small{font-size:clamp(14px,3.8vw,18px)}
+}
+@media(max-width:760px) and (orientation:portrait) and (prefers-reduced-motion:no-preference){
+#chronos.auraPage #auraLife{grid-template-columns:1fr;align-content:center;gap:2svh;padding:1svh 3vw 70px}
+#auraLife #lifeTitle{font-size:min(9vw,5.6svh);margin:1svh 0}
+#auraLife .lifeIntro{font-size:min(5vw,3svh)}
+#auraLife .lifeOptions{margin:1svh 0;gap:4vw}
+#auraLife .lifePhoto{width:min(94%,calc(56svh - 85px))}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+ #signal .dialStage{translate:0 calc(var(--isolated,0)*4svh)}
+}

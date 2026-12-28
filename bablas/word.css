@@ -1,0 +1,73 @@
+#ourWord{display:none}
+.auraPage #ourWord{display:block;position:relative;isolation:isolate;margin:4vw -5.54% 0;padding:0 4% 4%;background:#101010;color:white;text-align:center}
+#ourWord:before{content:"";position:absolute;inset:0;background:var(--word-art,none) left top/325% 190% no-repeat;opacity:.38;mask-image:linear-gradient(black,transparent 85%);z-index:-2}
+.wordHero{position:relative;display:grid;justify-items:center;align-content:center;padding:clamp(152px,15vw,250px) 0 clamp(60px,6vw,105px);overflow:hidden}
+.wordShield{position:absolute;top:2%;height:96%;width:auto;max-width:98%;z-index:-1;filter:drop-shadow(1px 3px 3px black)}
+#ourWord h2{font:normal clamp(48px,7vw,116px)/1 Georgia;letter-spacing:-.06em;margin:14px 0 10px}
+.wordHero p{font:italic clamp(19px,2.35vw,40px)/1.25 Georgia;color:#dedbd7;margin:0;text-wrap:balance}
+.wordGrid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff52;padding-top:3vw}
+.wordGrid details+details{border-left:1px solid #ffffff38}
+.wordGrid summary{display:flex;flex-direction:column;align-items:center;padding:0 10px;list-style:none;cursor:pointer}
+.wordGrid summary::-webkit-details-marker{display:none}
+.wordGrid svg{display:block;width:80%;max-width:260px;margin:0 auto 12px;mask-image:radial-gradient(ellipse 68% 66%,black 65%,transparent)}
+.wordGrid strong{font:normal clamp(24px,2.8vw,48px)/1.2 Georgia}
+.wordGrid span{font:clamp(14px,1.22vw,21px)/1.45 Arial;color:#ccc;margin:12px auto 4px;min-height:3em;text-wrap:balance}
+.wordGrid b{font:clamp(10px,.94vw,16px) Arial;letter-spacing:.16em;text-transform:uppercase;padding:14px 0}
+.wordGrid b:after{content:' →'}
+.wordGrid summary:hover b,.wordGrid details[open] b{color:#ff5962}
+.wordGrid details[open] b:after{content:' −'}
+.wordGrid p{font:15px/1.5 Arial;margin:8px 0 16px;color:#ddd}
+@media(prefers-reduced-motion:no-preference){
+.wordHero:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 37%,#ffffff13 50%,transparent 63%);animation:wordLight 12s ease-in-out infinite;animation-play-state:var(--light-state,running);z-index:-1}
+@keyframes wordLight{0%,18%{transform:translateX(-75%)}80%,100%{transform:translateX(75%)}}
+.wordGrid details[open] p{animation:wordReveal .3s ease}
+@keyframes wordReveal{from{opacity:0;transform:translateY(-5px)}}
+}
+@media(max-width:850px){
+.wordGrid{grid-template-columns:repeat(2,1fr);padding:0}
+.wordGrid details{padding:24px 0 10px}
+.wordGrid details:nth-child(odd){border-left:none}
+.wordGrid details:nth-child(n+3){border-top:1px solid #ffffff38}
+.wordGrid svg{width:100%;max-width:185px}
+.wordGrid b{letter-spacing:.08em}
+.wordGrid span{min-height:4.4em}
+}
+@media(max-width:365px){.wordGrid summary{padding:0 3px}.wordGrid strong{font-size:22px}.wordGrid b{letter-spacing:.02em}.wordGrid span{font-size:13px}}
+.wordShield svg{mask-image:radial-gradient(ellipse 70% 70%,black 63%,transparent)}
+#ourWord .wordGrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))}
+#ourWord .wordGrid details{grid-column:auto!important;min-width:0}
+#ourWord .wordHero>svg:not(.wordShield){width:68px;height:12px}
+#ourWord .wordShield{left:50%;transform:translateX(-50%)}
+@media(max-width:850px){#ourWord .wordGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#ourWord.artReady{--word-art:url(aura-assets/word-art.webp)}
+.forgeSeal,.forgePage #ourWord .wordShield{display:none}
+.forgePage #ourWord{display:block;position:relative;isolation:isolate;margin:5vw auto 0;padding:0 3% 4%;background:#101010;color:white;text-align:center}
+.forgePage #ourWord.artReady:before{background:url(forge-assets/word.webp) left top/325% 190% no-repeat;opacity:.65}
+.forgePage .forgeSeal{display:block;position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(93%,clamp(254px,25vw,417px));z-index:-2;filter:drop-shadow(0 5px 6px black)}
+.forgeSeal svg{width:100%;display:block}
+#ourWord.artReady .forgeSeal:after{content:"";position:absolute;inset:0 0 52%;background:url(forge-assets/word.webp) 50% top/418% auto;mask-image:linear-gradient(black 87%,transparent),linear-gradient(90deg,transparent,#000 3% 97%,transparent);mask-composite:intersect}
+.forgePage .wordHero:before{background:linear-gradient(110deg,transparent 42%,#ffbc7924 50%,transparent 58%)}
+.forgePage .wordHero{isolation:isolate}
+.forgePage .wordGrid summary:hover b,.forgePage .wordGrid details[open] b{color:#efad7e}
+@media(max-width:850px){.forgePage #ourWord .wordGrid details:nth-child(odd){border-left:0}}
+.forgeSeal:after{clip-path:polygon(0 35%,12% 30%,25% 24%,38% 15%,50% 4%,62% 15%,75% 24%,88% 30%,100% 35%,99% 76%,97% 100%,3% 100%,1% 76%)}
+.forgePage .wordGrid svg{mix-blend-mode:lighten}
+
+.kinTrust,.kin #ourWord .wordHero>svg{display:none}
+.kin #ourWord{display:block;position:relative;isolation:isolate;margin:5vw auto 0;padding:0 3% 4%;background:#060b13;color:white;text-align:center}
+.kin #ourWord:before{background:radial-gradient(ellipse at top left,#52719780,transparent 64%),repeating-linear-gradient(152deg,#b5d9ff08 0,transparent 1px 3px);opacity:.9}
+.kin .wordHero{--seal:min(90%,clamp(230px,24vw,405px));isolation:isolate;padding:calc(var(--seal) * .64) 0 26px;text-shadow:0 2px 7px black}
+.kin .forgeSeal{display:block;position:absolute;top:0;left:50%;transform:translateX(-50%);width:var(--seal);z-index:-2;filter:drop-shadow(0 5px 6px #000)}
+.kin .forgeSeal svg{height:auto;width:100%;filter:grayscale(1);transform:scaleY(.92);transform-origin:top}
+.kin #ourWord.artReady .forgeSeal:after{content:"";position:absolute;inset:0 0 auto;aspect-ratio:400/251;background:url(kin-assets/seal.webp) center/cover;clip-path:polygon(1% 30%,17% 25%,34% 15%,50.5% 3%,67% 15%,83% 25%,99% 30%,98% 78%,95% 100%,6% 100%,2% 77%);mask-image:linear-gradient(black 95%,transparent)}
+.kin .wordHero:before{background:linear-gradient(110deg,transparent 39%,#a6d4ff26 50%,transparent 61%)}
+.kin #ourWord h2{margin-top:0}
+.kin .kinTrust{display:block;color:#c5d6ed;font:clamp(16px,1.65vw,28px) Georgia;letter-spacing:.035em;margin-top:clamp(35px,3.9vw,68px);text-wrap:balance}
+.kin .wordGrid svg{mix-blend-mode:lighten}
+.kin .wordGrid summary:hover b,.kin .wordGrid details[open] b{color:#bedaff}
+.kin .forgeSeal svg{filter:none;mask-image:linear-gradient(transparent 30%,black 46%)}
+.kin .forgeSeal svg path:first-of-type{stroke:#8c99a8;fill:#171c24}
+.kin .forgeSeal svg path:last-of-type{stroke:#c8101a}
+.kin .wordGrid svg{filter:brightness(1.5) contrast(1.35)}
+.kin #ourWord.artReady .forgeSeal:after{mask-image:linear-gradient(black 93%,transparent 100%)}

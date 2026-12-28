@@ -1,0 +1,56 @@
+#auraDimensions,#forgeDetail,#kinDetail{display:none}
+.auraPage #auraDimensions,.forgePage #forgeDetail,.kin #kinDetail{display:block;max-width:1450px;margin:5vw auto 0;padding:5vw 3%;border-top:1px solid #ffffff25;background:black;color:white}
+:is(#dimLabel,#forgeLabel,#kinLabel){display:flex;align-items:center;gap:14px;font:11px Arial;letter-spacing:.22em;text-transform:uppercase}
+:is(#dimLabel,#forgeLabel,#kinLabel):before{content:"";width:28px;height:2px;background:#ed1424}
+:is(#dimLabel,#forgeLabel,#kinLabel) i{margin-left:auto;background:#ed1424;width:21px;height:6px;border-radius:6px;position:relative;margin-right:12px}
+:is(#dimLabel,#forgeLabel,#kinLabel) i:before,:is(#dimLabel,#forgeLabel,#kinLabel) i:after{position:absolute;content:"";width:6px;height:6px;border-radius:50%;background:inherit;left:-12px}
+:is(#dimLabel,#forgeLabel,#kinLabel) i:after{left:auto;right:-12px}
+:is(#auraDimensions,#forgeDetail,#kinDetail) h2{font:normal clamp(46px,6vw,96px)/1 Georgia;letter-spacing:-.05em;margin:14px 0 6px}
+:is(#auraDimensions,#forgeDetail,#kinDetail) .dimIntro{font:italic clamp(18px,1.7vw,28px) Georgia;color:#ccc;margin:0}
+.dimBody{display:grid;grid-template-columns:1.22fr 1fr;gap:5%;align-items:start;margin-top:3vw}
+.dimBody figure{margin:0;text-align:center}
+.dimBody svg{display:block;width:100%;height:auto}
+.dimBody figcaption{font:italic 14px Georgia;color:#bbb}
+.dimBody details{border-top:1px solid #666}
+.dimBody summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font:clamp(17px,1.55vw,25px) Arial;padding:18px 0}
+.dimBody summary::-webkit-details-marker{display:none}
+.dimBody summary:after{content:'+';font:24px Arial}
+.dimBody details[open] summary:after{content:'−'}
+.dimBody dl{display:grid;grid-template-columns:auto 1fr;gap:12px;margin:0 0 24px;font:clamp(14px,1.08vw,18px)/1.4 Arial}
+.dimBody dt{color:#bbb}
+.dimBody dd{text-align:right;margin:0}
+.dimBody .fit summary{justify-content:start;gap:12px;text-decoration:underline;text-underline-offset:6px;font-size:16px}
+.dimBody .fit:not([open]) summary:after{content:'→'}
+.dimBody .fit p{font:16px/1.55 Arial;color:#ccc;margin:0}
+@media(max-width:800px){.dimBody{display:block;margin-top:28px}.dimBody figure{margin:0 auto 32px;max-width:480px}.auraPage #auraDimensions,.forgePage #forgeDetail,.kin #kinDetail{padding:36px 0}}
+@media(prefers-reduced-motion:no-preference){
+.dimDrawing.draw .measure path{animation:traceDim 1s ease-out var(--delay) backwards}
+.dimDrawing.draw .measure text,.dimDrawing.draw .measure polygon{animation:labelDim .45s ease calc(var(--delay) + .65s) backwards}
+@keyframes traceDim{from{stroke-dasharray:900;stroke-dashoffset:900}to{stroke-dasharray:900;stroke-dashoffset:0}}
+@keyframes labelDim{from{opacity:0}to{opacity:1}}
+}
+
+#forgeLabel{color:#efa365}
+#forgeDetail figure{background:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:24px 24px}
+#forgeDetail .dimDrawing{mix-blend-mode:screen}
+#forgeDetail .measure{opacity:.14;transition:opacity .4s}
+#forgeDetail:has(details:first-child[open]) .measure{opacity:1}
+#forgeDetail[data-finish=steel] .dimDrawing>g:first-of-type{filter:brightness(1.8)}
+#forgeDetail[data-finish=ember] #link78 path{fill:#151515;stroke:#777}
+#forgeDetail details[open] summary{color:#ffbd88}
+#forgeDetail dd{overflow-wrap:anywhere}
+@media(min-width:801px){#forgeDetail figure{position:sticky;top:8vh;max-width:66vh;justify-self:center;width:100%}}
+@media(prefers-reduced-motion:reduce){#forgeDetail .measure{transition:none}}
+#forgeDetail .band78,#forgeDetail .dimDrawing>svg{transition:filter .35s}
+#forgeDetail:has(details:nth-child(5)[open]) .band78{filter:drop-shadow(0 0 7px #efa365)}
+#forgeDetail:has(details:nth-child(2)[open]) .dimDrawing>svg{filter:brightness(1.18)}
+.kin #kinDetail{background:#050812}
+#kinDetail figure{max-width:68svh;width:100%;justify-self:center}
+#kinDetail .measure{stroke:#ccc;stroke-width:1.6;fill:none}
+#kinDetail circle{fill:#050812;stroke:white;stroke-width:2}
+#kinDetail text{stroke:none;fill:#eee;font:29px Georgia}
+#kinDetail[data-finish=kin-stone] .finishStudy{display:none}
+#kinDetail dd{overflow-wrap:anywhere}
+#kinDetail .kinSpecs{border-bottom:1px solid #666}
+@media(max-width:800px){#kinDetail .kinSpecs{padding-inline:4%}#kinDetail text{font-size:31px}}
+@media(prefers-reduced-motion:no-preference){#kinDetail .draw circle{animation:labelDim .45s ease calc(var(--delay) + .5s) backwards}}

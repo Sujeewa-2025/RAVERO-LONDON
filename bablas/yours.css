@@ -1,0 +1,68 @@
+#makeYours{display:none}
+.auraPage #makeYours{display:grid;grid-template-columns:55% 40%;gap:3vw 3%;align-items:center;background:#050505;color:white;margin:0 -5.54%;padding:7vw 3% 4vw 0}
+.yoursArt{position:relative;aspect-ratio:1.19;background:radial-gradient(ellipse at 43% 84%,#282424,transparent 62%);isolation:isolate}
+.yoursArt svg{position:absolute;overflow:hidden;height:auto}
+.yoursBox{width:74%;left:-2%;bottom:3%;mask-image:radial-gradient(ellipse 58% 50% at 50% 60%,black 70%,transparent 98%)}
+.yoursArt .yoursWatch{width:51%;right:2%;top:0;filter:drop-shadow(-7px 8px 10px #0009);transition:opacity .45s;opacity:0}
+.yoursArt .yoursWatch.active{opacity:1}
+.yoursCopy>small{display:flex;align-items:center;gap:1em;font:500 .88rem sans-serif;letter-spacing:.22em}
+.yoursCopy>small:before{content:"";width:3.5em;height:2px;background:#d61129}
+#makeYours h2{font:normal 5.4vw/1.08 Georgia,serif;letter-spacing:-.055em;margin:.2em 0 .06em}
+#makeYours p{font:italic clamp(18px,1.95vw,42px)/1.35 Georgia,serif;margin:0;color:#ddd}
+.yoursOptions,.yoursLinks{display:flex;gap:clamp(16px,3vw,70px);flex-wrap:wrap}
+.yoursOptions{margin:1.8vw 0;justify-content:space-between}
+.yoursOptions button{width:24%;font:normal 1.1rem Georgia,serif;padding:0 0 .55em;border-bottom:2px solid transparent}
+.yoursOptions svg{display:block;overflow:hidden;width:100%;height:clamp(95px,13vw,260px);margin-bottom:.3em}
+.yoursOptions button[aria-pressed=true]{border-color:#e1142b}
+.yoursOptions button:hover,.yoursLinks button:hover{text-decoration:underline}
+.yoursPrice{font:normal clamp(32px,3vw,68px) Georgia,serif}
+.yoursPrice small{font:italic 1rem Georgia,serif;color:#ccc}
+#yoursBuy{width:100%;margin:1em 0;background:#b60720;color:#fff;font:normal 1.3rem Georgia,serif;padding:.65em}
+#yoursBuy:hover{background:#ce1028}
+.yoursLinks button{font-size:1rem;color:#ddd}
+#makeYours .yoursEnd{grid-column:1/-1;text-align:center;font-size:clamp(17px,1.5vw,32px)}
+.yoursEnd i{display:block;width:26px;height:6px;background:#ef1726;margin:0 auto 16px;border-radius:5px;position:relative}
+.yoursEnd i:before,.yoursEnd i:after{content:"";position:absolute;width:6px;height:6px;background:inherit;border-radius:50%;left:-14px}
+.yoursEnd i:after{left:34px}
+@media(max-width:800px){
+.auraPage #makeYours{grid-template-columns:100%;padding:34px 5%;gap:26px}
+#makeYours h2{font-size:11vw}
+.yoursOptions{margin:24px 0}
+.yoursLinks{justify-content:space-between}
+#makeYours .yoursEnd{margin:22px 0}
+}
+@media(prefers-reduced-motion:reduce){.yoursArt .yoursWatch{transition:none}}
+#makeYours p.yoursEnd{width:100%;max-width:none;justify-self:center;padding-left:3%}
+.yoursArt{mask-image:linear-gradient(black 92%,transparent)}
+@media(max-width:800px){#makeYours p.yoursEnd{padding:0}}
+#makeYours .yoursOptions svg{height:auto;aspect-ratio:560/887;width:min(100%,8.2vw);margin:0 auto .35em}
+@media(max-width:800px){#makeYours .yoursOptions svg{width:min(100%,76px)}}
+#forgeYours,#kinYours{display:none}
+.forgePage #forgeYours,.kin #kinYours{display:grid;grid-template-columns:55% 40%;gap:3%;align-items:center;background:black;color:white;padding:5vw 0;margin:0 -5%}
+.plinth{width:100%;height:auto;mask-image:linear-gradient(transparent,#000 4% 96%,transparent)}
+.forgeBuy>small{font:500 clamp(13px,1.4vw,24px) Arial;letter-spacing:.3em;color:#efa365}
+:is(#forgeYours,#kinYours) h2{font:normal 5.3vw/1.06 Georgia;letter-spacing:-.05em;margin:.28em 0 .12em}
+:is(#forgeYours,#kinYours) p{font:italic clamp(17px,1.85vw,35px)/1.3 Georgia;margin:0;color:#ddd}
+:is(#forgeYours,#kinYours) h3{font:normal clamp(24px,2.7vw,58px) Georgia;margin:1.25em 0 .65em}
+.forgeChoices,:is(#forgeYours,#kinYours) .yoursLinks{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.forgeChoices button{display:flex;align-items:center;gap:.65em;font:clamp(14px,1.45vw,26px) Arial;padding:5px 2px;min-height:44px}
+.forgeChoices button:before{content:'';width:clamp(22px,3.2vw,56px);aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,#0009,transparent 38%,#fff3 48%,#0008),var(--metal)}
+.forgeChoices button[aria-pressed=true]:before{outline:2px solid white;outline-offset:3px}
+:is(#forgeYours,#kinYours) .yoursPrice{margin:.6em 0}
+#forgeBuy,#kinBuy{width:100%;font-size:clamp(17px,1.8vw,32px)}
+.included{padding:1.2em 0;border-bottom:1px solid #ffffff50;margin-bottom:1em;font:clamp(14px,1.3vw,22px) Arial}
+:is(#forgeYours,#kinYours) .yoursLinks button{font-size:clamp(13px,1.34vw,25px);padding:6px 0;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:850px){
+.forgePage #forgeYours,.kin #kinYours{display:block;margin:auto;padding:28px 0 50px}
+:is(#forgeYours,#kinYours) h2{font-size:11vw}
+.forgeBuy{margin:24px auto 0;max-width:550px}
+.plinth{display:block;margin:auto;max-width:510px}
+}
+@media(max-width:365px){.forgeChoices button{flex-direction:column}.forgeBuy .yoursLinks button{font-size:12px}}
+
+#kinYours .forgeBuy>small{color:#b8c6d4}
+#kinYours .giftLine{font-size:clamp(16px,1.5vw,26px);margin-top:1.5em;text-wrap:balance}
+#kinYours .forgeChoices button:before{background:linear-gradient(135deg,#ffffff26,transparent 45%,#0005),var(--metal)}
+#kinYours use{opacity:0}
+#kinYours use.active{opacity:1}
+@media(prefers-reduced-motion:no-preference){#kinYours use{transition:opacity .45s ease}}

@@ -1,0 +1,42 @@
+#behind{padding:0;background:black;color:#fffaf3;height:330svh}
+.closing{position:sticky;top:0;height:100svh;overflow:hidden}
+.take{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:black;text-align:center}
+.take:nth-child(-n+2){align-items:flex-start;text-align:left;padding-left:8vw}
+.take:nth-child(n+2){opacity:0;pointer-events:none}
+.bench-art{position:absolute;inset:0;overflow:hidden}
+.bench-art:before{content:"";position:absolute;inset:0;background:url(bench.png) 74% top/ max(100%,201svh) auto no-repeat}
+.take:nth-child(2) .bench-art:before{background-position:60% bottom}
+.bench-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000e,#0009 37%,transparent 62%)}
+.closing h2,.closing p{position:relative;font:normal min(7.6vw,13svh)/1.04 Georgia,serif;letter-spacing:-.04em;margin:0;color:inherit}
+.closing p{font-size:min(3.4vw,7svh);line-height:1.2;letter-spacing:-.025em}
+.take:first-child h2:before{content:"";display:block;width:1em;height:2px;background:#ed1424;margin-bottom:.5em}
+.dial-detail{width:min(100%,145svh);aspect-ratio:3.32;background:url(signature.png) left 65.8%/201% auto;mask-image:linear-gradient(transparent,#000 35%,#000 94%,transparent)}
+.take:nth-child(3) p{margin-top:1.5rem;font-size:min(5vw,8svh)}
+.last-mark{display:flex;gap:.65em;font-size:min(1.55vw,2.6svh);margin-bottom:6svh}
+.last-mark i{width:1em;height:1em;background:#f41625;border-radius:2em}
+.last-mark i:nth-child(2){width:3em}
+.take:last-child em{color:#f41625}
+.take:last-child a{border:1px solid;padding:1.3em 2em;font-size:clamp(10px,1vw,15px);letter-spacing:.16em;text-transform:uppercase;margin:6svh 0 9svh}
+.closing-logo{font:11px Arial;letter-spacing:.48em}
+.closing-logo img{display:block;width:148px;margin-bottom:10px}
+@media(max-aspect-ratio:1/1){
+ .take:nth-child(-n+2){padding:0 6vw 10svh;justify-content:flex-end}
+ .bench-art{bottom:32%}
+ .bench-art:before{background-size:137svh auto;background-position:79% top}
+ .bench-art:after{background:linear-gradient(transparent 50%,black)}
+ .closing h2{font-size:11vw}
+ .closing p,.take:nth-child(3) p{font-size:7vw}
+ .dial-detail{width:142%}
+ .last-mark{font-size:3vw}
+}
+@media(prefers-reduced-motion:reduce){
+ #behind,.closing{height:auto;position:relative}
+ .closing .take{position:relative;min-height:90svh;opacity:1;pointer-events:auto}
+}
+@media(prefers-reduced-motion:no-preference){.closing .take{transition:opacity .52s ease-in-out}}
+.take:first-child .bench-art:before{background-image:url(bench-cots.png)}
+@media(max-aspect-ratio:1/1){
+ .take:first-child .bench-art:before{background-size:max(100%,85svh) auto;background-position:80% top}
+ .take:first-child .bench-art{top:12%;bottom:46%;mask-image:linear-gradient(transparent,#000 12% 86%,transparent)}
+ .take:first-child .bench-art:after{background:none}
+}

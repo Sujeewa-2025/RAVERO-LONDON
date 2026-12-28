@@ -1,0 +1,167 @@
+#chronos:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime){padding:16px 5% 4%}
+:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .stage{display:block;margin:12px auto}
+.auraGallery{position:relative;isolation:isolate;background:#040404;touch-action:pan-y pinch-zoom;overflow:hidden}
+.auraGallery:before{content:"";position:absolute;inset:0;background:url(aura-assets/aura-thames.webp) center/100% 100% no-repeat;opacity:.55;transition:opacity .4s;mask-image:radial-gradient(ellipse 22% 51%,transparent 52%,black 100%)}
+.auraGallery[data-view="1"]:before{opacity:.95}
+.auraGallery:is([data-view="2"],[data-view="3"]):before{opacity:.25}
+#chronos:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) #zoomWatch{background:none;height:clamp(320px,calc(100svh - 340px),780px);width:100%;display:block;padding:0 0 35px}
+#chronos:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) #zoomWatch #face{position:relative;width:100%;height:100%;mask-image:none;display:grid;place-items:center;mix-blend-mode:screen}
+.auraGallery svg{width:auto;height:100%;max-width:100%;max-height:100%;position:absolute;overflow:hidden;animation:auraReveal .35s ease-out}
+@keyframes auraReveal{from{opacity:.4}to{opacity:1}}
+.auraGallery #zoomWatch[aria-pressed=true] #face{transform:scale(1.6) translateY(5%)}
+.auraGallery .prev,.auraGallery .next{position:absolute;top:44%;width:46px;height:46px;border:1px solid #ffffff60;border-radius:50%;background:#0008;font:30px/1 Georgia}
+.auraGallery .prev{left:3%}.auraGallery .next{right:3%}
+.auraGallery .zoomLabel{font-size:12px;bottom:6px}
+.viewNav{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;align-items:center}
+.viewNav button{width:28px;height:40px;display:grid;place-items:center}
+.viewNav button:before{content:"";width:7px;height:7px;background:#aaa;border-radius:50%}
+.viewNav button[aria-pressed=true]:before{background:#ff2438}
+.viewNav span{font-size:12px;white-space:nowrap;margin-left:10px}
+:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .buy{border-top:1px solid #ffffff45;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:18px 3% 0;gap:5px 2%;margin:0}
+:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .buy h1{font-size:clamp(46px,4vw,68px);margin:0;grid-area:1/1}
+:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .eyebrow{grid-area:2/1}
+:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .buy h2{grid-area:3/1;font:italic 23px Georgia}
+:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .buy>p,:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) #selectedName{display:none}
+:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .palette{grid-area:1/2/4/3;margin:0;justify-content:center;gap:12px;border-inline:1px solid #ffffff35}
+:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .palette button{flex-direction:column;font-size:12px;border:0;min-width:52px}
+:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .palette button:before{width:27px;height:27px}
+:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .palette [aria-pressed=true]:before{outline:1px solid white;outline-offset:3px}
+:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .summary{grid-area:1/3;margin:0;justify-content:center;font-size:32px}
+:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) #addChrono{grid-area:2/3/4/4;max-width:280px;justify-self:center;padding:14px}
+:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) details{grid-column:1/-1}
+@media(max-width:760px){
+ #chronos:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime){padding:12px 4%}
+ #chronos:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) #zoomWatch{height:clamp(270px,45svh,460px)}
+ .auraGallery:before{background-size:auto 85%;background-position:70% 60%;mask-image:radial-gradient(ellipse 30% 50%,transparent 57%,black)}
+ .auraGallery .prev,.auraGallery .next{width:36px;height:36px}
+ .viewNav span{position:absolute;clip-path:inset(100%)}
+ :is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .buy{grid-template-columns:1fr auto;padding:13px 0 0}
+ :is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .summary{grid-area:1/2/3/3;font-size:26px;text-align:right}
+ :is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .summary small{display:block}
+ :is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .buy h2{grid-column:1/-1;font-size:20px}
+ :is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .palette,:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) #addChrono{grid-area:auto/1/auto/-1;max-width:none;border:none}
+}
+@media(prefers-reduced-motion:reduce){.auraGallery svg{animation:none}}
+
+@media (min-width:761px){
+  #chronos:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime){padding-top:10px}
+  :is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .stage{margin-top:6px}
+  :is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .auraGallery{padding:6px 0}
+  /* Enlarge the previous 285–745px image area, reserving 35px for navigation. */
+  #chronos:is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) #zoomWatch{height:calc(clamp(313.5px,110svh - 412.5px,819.5px) + 35px)}
+  .auraGallery .viewNav button:before{width:9px;height:9px;background:#ccc}
+  .auraGallery .viewNav button[aria-pressed=true]:before{background:#ff3045;box-shadow:0 0 0 2px #ff304538}
+  :is(.auraPage,.forgePage,.kin,.meridian,.mineral,.prime) .buy{padding-top:10px;row-gap:2px}
+}
+
+.forgePage .auraGallery:before{
+ background:url(forge-assets/architecture.webp) center 60%/100% 100% no-repeat;
+ opacity:.85;
+ mask-image:radial-gradient(ellipse 26% 74%,transparent 45%,black 100%);
+}
+.forgePage .auraGallery[data-view="3"]:before{opacity:0}
+#chronos.forgePage .auraGallery[data-view="3"] #face{mix-blend-mode:normal}
+@media(max-width:760px){
+ .forgePage .auraGallery:before{background-size:145% 100%;mask-image:radial-gradient(ellipse 45% 67%,transparent 44%,black)}
+}
+.forgePage .auraGallery[data-view="0"] #face svg{
+ mask-image:linear-gradient(transparent,black 5% 94%,transparent),linear-gradient(90deg,transparent,black 7% 95%,transparent);
+ mask-composite:intersect;
+}
+@media(max-width:760px){
+ .forgePage .auraGallery:before{background-size:113% 100%;background-position:54% center}
+ #chronos.forgePage #zoomWatch{height:clamp(270px,45svh,460px)}
+}
+
+@media(max-width:760px){
+ #chronos.forgePage .buy{padding-top:16px;row-gap:6px}
+ #chronos.forgePage .buy .eyebrow{grid-area:1/1;font-size:10px;letter-spacing:.18em;line-height:1.25}
+ #chronos.forgePage .buy h1{grid-area:2/1;font-size:clamp(38px,10.8vw,46px);letter-spacing:-.045em}
+ #chronos.forgePage .buy h2{font-size:clamp(18px,5vw,21px);line-height:1.15}
+ #chronos.forgePage .summary{grid-area:2/2;align-self:center;font-size:clamp(23px,6.5vw,27px);line-height:1}
+ #chronos.forgePage .summary small{font-size:11px;margin-top:3px}
+}
+
+#chronos.kin #zoomWatch #face{mix-blend-mode:normal;container-type:size}
+.kin .auraGallery:before{background:none}
+.kin .auraGallery[data-view="0"]:before{background:url(kin-assets/london.webp) center/cover;filter:blur(16px);opacity:.55;mask-image:none}
+#chronos.kin .auraGallery[data-view="0"] #face svg{width:min(100%,200cqh);height:100%;mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent)}
+.kinLight{opacity:0;stroke-dasharray:7 105;filter:drop-shadow(0 0 4px #ffb55b)}
+@media(prefers-reduced-motion:no-preference){
+ .kinLight{animation:kinPulse 6s ease-in-out infinite;animation-play-state:var(--kin-play,running)}
+}
+@keyframes kinPulse{
+ 0%{stroke-dashoffset:7;opacity:0}
+ 10%,37%{opacity:.85}
+ 50%,100%{stroke-dashoffset:-100;opacity:0}
+}
+@media(max-width:760px){
+ #chronos.kin .auraGallery[data-view="0"] #zoomWatch #face{width:100%;height:100%;max-width:none;max-height:none}
+ #chronos.kin .auraGallery[data-view="0"] #face svg{max-width:none;max-height:none;width:100%;height:100%;mask-image:none}
+}
+@media(max-width:760px){#chronos.kin .auraGallery[data-view="0"]:before{display:none} #chronos.kin .auraGallery[data-view="0"] #zoomWatch:not([aria-pressed=true]) #face{transform:none}}
+#chronos.meridian .auraGallery #zoomWatch #face{mix-blend-mode:normal;width:100%;height:100%}
+#chronos.meridian .buy h1{font-size:clamp(39px,4vw,64px)}
+.meridian .auraGallery:before{background:radial-gradient(ellipse,#10223b,#050608 77%);mask-image:none;opacity:1}
+.meridian .auraGallery[data-view="0"]:before{background:linear-gradient(transparent 72%,#070809),url(meridian-line.svg) center/100% 100%,url(meridian-assets/sky.webp) center/100% 100%}
+.meridian .auraGallery[data-view="0"] #face svg{clip-path:url(#merShape);width:auto}
+.meridian .auraGallery[data-view="0"] #face{filter:drop-shadow(0 9px 17px #000b)}
+.meridian .auraGallery:is([data-view="1"],[data-view="3"]) #face svg{mask-image:linear-gradient(to right,transparent,black 5% 95%,transparent)}
+@media(max-width:760px){
+ #chronos.meridian .buy h1{font-size:clamp(34px,10vw,45px)}
+ .meridian .auraGallery[data-view="0"]:before{background-size:100% 100%,142% 100%,142% 100%}
+}
+@media(max-width:760px){
+ #chronos.meridian .auraGallery{padding:0}
+ #chronos.meridian .auraGallery[data-view="2"] .zoomLabel{bottom:auto;top:4px}
+}
+#chronos.mineral .auraGallery #zoomWatch #face{width:100%;height:100%;mix-blend-mode:normal;mask-image:none}
+.mineral .auraGallery:before{background:#080604;mask-image:none;opacity:1}
+.mineral .auraGallery[data-view="0"]:before{background:linear-gradient(transparent 85%,#080808),url(true-assets/gold.webp) center/100% 100%;opacity:1}
+.mineral .auraGallery[data-view="0"] #face svg{filter:drop-shadow(5px 7px 6px #14070088)}
+.mineral .auraGallery[data-view="0"] #face:before{content:"";position:absolute;top:88%;width:min(80%,45svh);height:9%;background:radial-gradient(ellipse,#0c0501 14%,transparent 70%)}
+.mineral .auraGallery:is([data-view="1"],[data-view="3"]) svg{mask-image:linear-gradient(90deg,transparent,black 6% 94%,transparent)}
+@media(max-width:760px){
+ .mineral .auraGallery[data-view="0"]:before{background-size:100% 100%,135% 96%;background-position:center top;background-repeat:no-repeat}
+ #chronos.mineral .buy h1{font-size:clamp(34px,10vw,45px)}
+ #chronos.mineral .auraGallery[data-view="2"] .zoomLabel{bottom:auto;top:4px}
+}
+@media(max-width:760px){
+ #chronos.mineral .auraGallery{padding:0}
+ #chronos.mineral .auraGallery #zoomWatch{height:clamp(242px,46svh,480px)}
+ .mineral .auraGallery[data-view="0"]:before{background-size:100% 100%,135% 95%}
+}
+#chronos.prime .auraGallery #zoomWatch #face{mix-blend-mode:normal;width:100%;height:100%}
+.prime .auraGallery:before{mask:none;opacity:1;background:#090808}
+.prime .auraGallery:is([data-view="1"],[data-view="3"]) svg{mask-image:linear-gradient(90deg,transparent,#000 8% 92%,transparent)}
+@media(max-width:760px){
+ #chronos.prime .auraGallery #zoomWatch{width:100%;margin:0;padding-bottom:40px}
+ .prime .auraGallery[data-view="2"] .zoomLabel{bottom:auto;top:3px}
+}
+#chronos.prime .auraGallery[data-view="0"] #face{
+ position:absolute;inset:0;transform-origin:50% 44%;container-type:size
+}
+.prime .auraGallery[data-view="0"] svg{width:100%;max-width:220cqh;height:100%}
+@media(max-width:760px){
+ #chronos.prime .auraGallery{padding:0}
+ #chronos.prime .auraGallery #zoomWatch{height:clamp(272px,min(48svh,92vw + 40px),480px)}
+ #chronos.prime .auraGallery :is(.prev,.next){top:calc(50% - 38px)}
+ #chronos:is(.prime,.meridian,.mineral) .auraGallery[data-view="2"] #zoomWatch[aria-pressed=false] #face svg{max-width:calc(100% - 80px)}
+ #chronos.prime .auraGallery[data-view="0"] #face{height:calc(100% - 40px)}
+ .prime .auraGallery[data-view="1"]:before{opacity:1;background:radial-gradient(ellipse at 50% 40%,#746960,#252222 54%,#090808 82%)}
+ .prime .auraGallery[data-view="1"] svg{filter:saturate(.62) brightness(1.09);mask-image:linear-gradient(90deg,transparent,#000 9% 92%,transparent),linear-gradient(transparent,#000 6% 92%,transparent);mask-composite:intersect}
+}
+
+/* A7 applies only to the Orange dial detail. */
+.auraGallery.orangeDialA7{background:black}
+.auraGallery.orangeDialA7:before{opacity:0}
+#chronos .orangeDialA7 #zoomWatch #face{overflow:hidden;mix-blend-mode:normal}
+.orangeDialA7 #face > svg{
+  aspect-ratio:2/3!important;height:165%!important;max-width:none;max-height:none;
+  transform-origin:49% 44%;transform:translateY(6%);
+  filter:brightness(1.17) contrast(1.1) saturate(.96)
+}
+@media(max-width:699px){
+  .orangeDialA7 #face > svg{height:148%!important}
+  #chronos.auraPage .auraGallery.orangeDialA7 :is(.prev,.next){top:77%}
+}

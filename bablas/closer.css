@@ -1,0 +1,84 @@
+#primeCloser,#trueCloser,#auraCloser,#forgeCloser,#kinCloser,#meridianCloser{display:none}
+.prime #primeCloser,.mineral #trueCloser,.auraPage #auraCloser,.forgePage #forgeCloser,.meridian #meridianCloser,.kin #kinCloser{display:block;max-width:1450px;margin:4vw auto 0;height:330svh;border-top:1px solid #ffffff25}
+.macroPin{position:sticky;top:0;height:100svh;display:grid;align-content:center;padding-left:4%;isolation:isolate}
+.macroPin small{display:block;color:#ccc;font:11px Arial;letter-spacing:.23em;text-transform:uppercase}
+.macroPin h2{font:normal clamp(46px,min(6vw,10svh),104px)/1 Georgia;letter-spacing:-.055em;margin:18px 0 0}
+.macroScene{position:absolute;inset:0;pointer-events:none;opacity:0}
+.macroScene:first-of-type{opacity:1}
+.macroPhoto{position:absolute;right:5%;top:50%;translate:0 -50%;height:min(80svh,46vw,762px);aspect-ratio:3/4;clip-path:inset(1.3%);background:var(--macro-art,none) no-repeat;background-size:400% auto}
+.macroCopy{position:absolute;left:4%;top:50%;width:42%}
+.macroCopy h3{font:italic 400 clamp(26px,3vw,52px)/1.1 Georgia;letter-spacing:-.03em;margin:0}
+.macroCopy p{font:clamp(15px,1.25vw,21px)/1.5 Arial;color:#ccc;margin:12px 0}
+.macroNav{display:flex;gap:10px;margin-top:clamp(138px,23svh,270px);z-index:2}
+.macroNav button{font:12px Arial;letter-spacing:.12em;padding:16px 10px;color:#aaa;border-top:2px solid #444}
+.macroNav [aria-pressed=true]{color:white;border-color:#ff263c}
+@media(max-width:760px) and (orientation:portrait){
+ .macroPin{padding:0;align-content:start;text-align:center;padding-top:5svh}
+ .macroPin h2{font-size:min(10vw,6svh);margin-top:1svh}
+ .macroPhoto{right:50%;translate:50% -50%;top:45%;height:min(52svh,106vw)}
+ .macroCopy{top:74%;width:100%;left:0}
+ .macroCopy p{margin:7px auto;max-width:90%;font-size:14px}
+ .macroNav{position:absolute;bottom:2svh;left:50%;translate:-50% 0;margin:0}
+}
+@media(prefers-reduced-motion:reduce),(max-height:520px){
+ .prime #primeCloser,.mineral #trueCloser,.auraPage #auraCloser,.forgePage #forgeCloser,.meridian #meridianCloser,.kin #kinCloser,.macroPin{height:auto}
+ .macroPin{display:block;position:static;text-align:center;padding:35px 0}
+ .macroNav{display:none}
+ .macroScene,.macroPhoto,.macroCopy{position:static;width:auto;translate:none;opacity:1!important;transform:none!important}
+ .macroPhoto{height:auto;width:min(86%,410px);margin:36px auto 16px}
+}
+
+#auraCloser.artReady{--macro-art:url(aura-assets/aura-macros.webp)}
+
+#forgeCloser.artReady{--macro-art:url(forge-assets/macros.webp)}
+#forgeCloser .macroPhoto{aspect-ratio:5/8}
+#forgeCloser{--aura-clear:0px}
+@media(max-width:760px) and (min-height:521px) and (prefers-reduced-motion:no-preference){
+ #chronos.forgePage #forgeCloser{height:270svh}
+}
+#chronos #forgeCloser{padding:0}
+
+#chronos #kinCloser{padding:0;--aura-clear:0px}
+#kinCloser.artReady{--macro-art:url(kin-assets/macros.webp)}
+#kinCloser .macroPhoto{aspect-ratio:505/778}
+@media(max-width:760px) and (min-height:521px) and (prefers-reduced-motion:no-preference){
+ #chronos.kin #kinCloser{height:250svh}
+}
+
+#chronos #kinConnected{display:none;padding:0}
+#chronos.kin #kinConnected{display:block;margin:4vw -5.55555% 0;border-top:1px solid #ffffff25}
+@media(max-width:760px){#chronos.kin #kinConnected{margin-inline:calc(-4% / .92)}}
+
+#chronos #meridianCloser{padding:0;--aura-clear:0px}
+#meridianCloser .macroPhoto{aspect-ratio:796/994}
+#meridianCloser svg{width:100%;height:100%;display:block}
+@media(max-width:760px) and (orientation:portrait) and (min-height:521px) and (prefers-reduced-motion:no-preference){
+ #chronos.meridian #meridianCloser{height:230svh}
+ #chronos #meridianCloser .macroScene{grid-template-columns:100%}
+ #chronos #meridianCloser .macroPhoto{max-height:min(52svh,94vw)}
+ #chronos #meridianCloser .macroNav{bottom:13px}
+ #meridianCloser .macroCopy p{line-height:1.35;text-wrap:balance;max-width:34ch}
+}
+@media(prefers-reduced-motion:reduce),(max-height:520px){
+ #meridianCloser .macroPhoto{height:auto}
+}
+#meridianCloser[data-finish="meridian-atlantic"] .macroPhoto{aspect-ratio:1042/1302}
+#meridianCloser .macroPhoto img{display:block;width:100%;height:100%;object-fit:contain}
+#chronos #trueCloser{padding:0;--aura-clear:0px;--macro-art:url(true-assets/macros.webp)}
+#chronos #trueCloser[data-finish="true-stone"]{--macro-art:url(true-assets/stone.webp)}
+#chronos #trueCloser[data-finish="true-onyx"]{--macro-art:url(true-assets/onyx.webp)}
+#trueCloser[data-finish="true-sand"] .macroScene:nth-last-child(3) .macroPhoto{background:url(true-assets/texture.webp) center/cover no-repeat!important}
+@media(max-width:760px) and (orientation:portrait) and (min-height:521px) and (prefers-reduced-motion:no-preference){
+ #chronos.mineral #trueCloser{height:222svh}
+ #chronos #trueCloser .macroScene{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) 96px;gap:1.6svh;padding-bottom:70px}
+ #chronos #trueCloser .macroPhoto{max-height:min(52svh,94vw)}
+ #chronos #trueCloser .macroNav{bottom:13px}
+ #trueCloser .macroCopy p{line-height:1.35;text-wrap:balance;max-width:34ch}
+}
+
+#chronos #primeCloser{padding:0;--aura-clear:0px}
+#primeCloser .macroPhoto{aspect-ratio:543/658;background-position-y:top!important}
+@media(max-width:760px) and (min-height:521px) and (prefers-reduced-motion:no-preference){
+ #chronos.prime #primeCloser{height:240svh}
+ #primeCloser .macroCopy p{max-width:34ch;text-wrap:balance}
+}

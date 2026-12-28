@@ -1,0 +1,47 @@
+/* Keep the dial pivot fixed as case sizes and strap lengths vary. */
+#shop:not(.lady) #products{gap:clamp(8px,1vw,18px)}
+#products .leadAura{isolation:isolate;background:#000;--light:.68}
+#products .leadAura .trio{
+ position:absolute;left:50%;top:49%;width:var(--size);margin:0;
+ translate:var(--cx) var(--cy);transform-origin:calc(-1 * var(--cx)) calc(-1 * var(--cy));
+}
+.city-0{--size:74%;--cx:-48.16%;--cy:-44.64%;--scene:50% .5%;--radius:39%}
+#products .city-0 .orange{background:url(aura-frontal.png) 3.295% 0 /316.785714% auto no-repeat;aspect-ratio:560/887}
+.city-1{--size:73%;--cx:-48.7%;--cy:-45.4%;--scene:.3% .5%;--radius:37%}
+.city-2{--size:79%;--cx:-47.9%;--cy:-45%;--scene:99.7% .5%;--radius:36%}
+.city-3{--size:74%;--cx:-46.95%;--cy:-44.2%;--scene:.3% 99.5%;--radius:35%}
+.city-4{--size:78%;--cx:-47.7%;--cy:-46.5%;--scene:50% 99.5%;--radius:36%}
+.city-5{--size:80%;--cx:-47.8%;--cy:-42.5%;--scene:99.7% 99.5%;--radius:36%}
+#products .leadAura:before{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:url(london-night.png) var(--scene)/303% 202% no-repeat;
+ mix-blend-mode:screen;opacity:var(--light);
+ mask-image:radial-gradient(circle closest-side at 50% 49%,transparent calc(var(--radius)*1.95),#000 96%),linear-gradient(90deg,#000 23%,transparent 34% 66%,#000 77%);
+ mask-composite:intersect;
+}
+#products .city-4:before{opacity:.36}
+#products .city-4 .trio{mask-image:linear-gradient(90deg,transparent,#000 9% 92%,transparent)}
+#products .leadAura:after{z-index:2;background:linear-gradient(transparent 60%,#050505 99%)}
+#products .leadAura .trio{z-index:0}
+#products .captionBlock{z-index:3}
+@media(max-width:600px){#shop:not(.lady) #products{gap:22px}}
+
+/* Landscape desktop cards keep both rows visible at the reference proportions. */
+@media(min-width:901px){
+ #shop:not(.lady){padding-inline:3%}
+ #shop:not(.lady) #products{gap:clamp(3px,.2vw,6px)}
+ #shop:not(.lady) .collection{aspect-ratio:4/3;min-height:245px;overflow:hidden;justify-content:flex-end}
+ #products .photo.leadAura{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+ #products .leadAura .trio{width:calc(var(--size)*.81);top:43%}
+ #products .leadAura:before{mask-image:radial-gradient(ellipse 36% 48% at 50% 43%,transparent calc(var(--radius)*1.94),#000 100%),linear-gradient(90deg,#000 25%,transparent 37% 63%,#000 75%)}
+ #products .leadAura:after{background:linear-gradient(transparent 36%,rgba(0,0,0,.22) 52%,rgba(0,0,0,.83) 80%,#050505 100%)}
+ #shop:not(.lady) .captionBlock{flex:none;margin:0;padding:0 5% 4%;text-shadow:0 1px 6px #000}
+ #shop:not(.lady) .collectionName{font-size:clamp(28px,2.2vw,48px)}
+ #shop:not(.lady) .sentiment{margin:4px 0 clamp(8px,1.1vw,22px);font-size:clamp(14px,.95vw,18px)}
+ #products .leadAura{transition:filter .3s}
+ #products .collection:is(:hover,:focus-visible) .leadAura{filter:brightness(.64)}
+}
+@media(min-width:901px) and (hover:none),(min-width:901px) and (pointer:coarse){
+ #shop:not(.lady) .collection{min-height:360px}
+ #products .leadAura:after{background:linear-gradient(transparent 25%,#050505eb 76%)}
+}

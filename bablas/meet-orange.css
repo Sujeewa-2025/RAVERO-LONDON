@@ -1,0 +1,50 @@
+#aura.signature{
+ display:grid;grid-template-columns:46% 54%;align-items:center;gap:0;min-height:100svh;padding:4vh 8vw;overflow:hidden;background:black;position:relative;isolation:isolate;color:white;font:15px Arial;text-align:left
+}
+#aura.signature .details{width:min(100%,510px);grid-area:1/1/5/2;z-index:1}
+#aura.signature h2{margin:0;font:400 clamp(55px,6.2vw,116px)/1.04 Georgia,serif;letter-spacing:-.06em}
+#aura.signature #mood{margin:38px 0 12px;font:400 clamp(34px,3.25vw,60px) Georgia,serif;letter-spacing:-.055em}
+#aura.signature #feeling{font:italic clamp(21px,1.9vw,30px)/1.32 Georgia;color:#eee;margin:0;text-wrap:balance}
+#aura.signature #feeling span{color:#ff4855}
+#aura.signature .choices{display:flex;gap:32px;margin:40px 0 26px;color:#aaa;font-size:17px}
+#aura.signature .choices button{font:inherit;padding:0 0 12px;color:inherit}
+#aura.signature .choices button[aria-pressed=true]{color:white;border-color:#dd1829}
+#aura.signature .purchase{display:grid;grid-template-columns:1fr 1fr;align-items:center;row-gap:30px;border-top:1px solid #303030;padding-top:24px}
+#aura.signature #cost{font:36px/1 Georgia;letter-spacing:-.055em;justify-self:end;margin:0 44px 0 0}
+#aura.signature #addAura{margin:0;background:#ba1123;width:100%;min-width:0;border:0;padding:16px;font:500 17px Arial;color:white}
+#aura.signature a{font:clamp(18px,1.35vw,22px) Arial;margin:0;white-space:nowrap;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;justify-self:start}
+#aura.signature a.exploreAura{justify-self:end}
+#aura.signature #editionPhoto{grid-area:1/2/5/3;position:relative;justify-self:center;width:min(49svh,38vw);mix-blend-mode:screen;background:radial-gradient(ellipse 42% 4% at 50% 97%,#333,transparent)}
+#inspectOrange{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+#inspectOrange svg{display:block;width:100%;mix-blend-mode:screen}
+@media(min-width:761px) and (max-width:1000px){
+ #aura.signature .purchase{grid-template-columns:40% 1fr;row-gap:18px;padding-top:18px}
+ #aura.signature #cost{font-size:30px;justify-self:center;margin:0}
+ #aura.signature .purchase a{grid-column:1/-1;justify-self:start}
+ #aura.signature #addAura{padding:14px 5px}
+}
+@media(max-width:760px){
+ #aura.signature{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:28px 6vw 32px}
+ #aura.signature .details{display:contents}
+ #aura.signature h2{order:1;font-size:clamp(44px,13vw,68px)}
+ #aura.signature #editionPhoto{order:2;width:min(30svh,69vw);margin:13px 0 12px}
+ #aura.signature #mood{margin:0 0 6px;font-size:clamp(29px,8.3vw,38px)}
+ #aura.signature #feeling{font-size:clamp(18px,5vw,22px)}
+ #aura.signature .choices{order:4;margin:22px 0 16px;font-size:16px;gap:25px}
+ #aura.signature .choices button{padding-bottom:8px}
+ #aura.signature .purchase{order:5;width:100%;max-width:440px;padding-top:17px;row-gap:22px}
+ #aura.signature #cost{font-size:29px;margin-right:clamp(24px,8vw,38px)}
+ #aura.signature #addAura{padding:14px 0;font-size:16px}
+ #aura.signature .purchase a{justify-self:center;grid-column:1/-1;font-size:16px}
+}
+body:has(#orangeDetail[open]){overflow:hidden}
+#orangeDetail{margin:auto;width:100%;height:100dvh;background:#050505;color:white;padding:0;max-width:none;max-height:none}
+#orangeDetail[open]{display:flex;flex-direction:column}
+#inspectOrange{position:relative}
+@media (hover:none), (pointer:coarse){
+#inspectOrange::after{position:absolute;display:grid;place-items:center;width:44px;height:44px;box-sizing:border-box;border-radius:50%;border:1px solid #ffffff66;background:#080808cc;color:white;font:26px/1 Arial;padding:0}
+#inspectOrange::after{content:'+';right:4px;bottom:4px}
+}
+#orangeView{display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:zoom-out}
+#orangeView svg,#inspectOrange svg{pointer-events:none}
+#orangeView svg{width:min(100%,66dvh,1360px);display:block}

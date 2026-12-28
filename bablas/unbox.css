@@ -1,0 +1,52 @@
+#forgeBox,#unboxing,:is(#kinBox,#meridianBox,#trueBox,#primeBox){display:none}
+.forgePage #forgeBox,.auraPage #unboxing,.kin #kinBox,.prime #primeBox,.mineral #trueBox,.meridian #meridianBox{display:block;margin:0 -5.54%;height:300svh;background:#090909;color:white}
+.unboxPin{position:sticky;top:0;height:100svh;overflow:hidden}
+.unboxFrame{position:absolute;inset:0;background:#090909;display:flex;align-items:center;justify-content:center;gap:5vw}
+.unboxFrame+.unboxFrame{opacity:0}
+.unboxFrame>svg{width:min(48vw,78svh);height:auto;overflow:hidden;mask-image:linear-gradient(to right,transparent,black 9% 91%,transparent),linear-gradient(transparent,black 3% 94%,transparent);mask-composite:intersect}
+.unboxFrame>div{width:39vw}
+.unboxFrame small{font:500 .875rem sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#ccc}
+.unboxFrame h3{font:normal clamp(2rem,5vw,7rem)/1.04 Georgia,serif;letter-spacing:-.05em;margin:.3em 0}
+@media(max-width:760px){
+.unboxFrame{flex-direction:column;text-align:center;gap:2vh}
+.unboxFrame>div{width:96%}
+.unboxFrame>svg{width:min(100%,54svh)}
+}
+@media(prefers-reduced-motion:reduce),(max-height:520px){
+.forgePage #forgeBox,.auraPage #unboxing,.kin #kinBox,.prime #primeBox,.mineral #trueBox,.meridian #meridianBox,.unboxPin{position:relative;height:auto}
+.unboxFrame,.unboxFrame+.unboxFrame{position:relative;opacity:1;padding:2rem 0}
+}
+.forgePage #forgeBox{margin-inline:auto}
+#forgeBox .unboxFrame>svg{width:min(48vw,73svh)}
+@media(max-width:760px){#forgeBox .unboxFrame>svg{width:min(100%,50svh)}}
+.cardWords{display:none}
+@media(max-width:760px){
+#forgeBox .cardWords{display:block;font:16px/1.4 Georgia;color:#ddd;margin:0 auto;max-width:29ch}
+#forgeBox .unboxFrame:nth-child(2)>svg{width:min(100%,43svh)}
+}
+
+.kin #kinBox,.prime #primeBox,.mineral #trueBox,.meridian #meridianBox{margin-inline:auto;--aura-clear:0px}
+:is(#kinBox,#meridianBox,#trueBox,#primeBox)[data-finish="kin-stone"] use{display:none}
+:is(#kinBox,#meridianBox,#trueBox,#primeBox) .unboxFrame>svg{width:min(46vw,73svh);flex:none}
+:is(#kinBox,#meridianBox,#trueBox,#primeBox) h3{text-wrap:balance}
+:is(#kinBox,#meridianBox,#trueBox,#primeBox) em{color:#c5d6ed}
+@media(max-width:760px){
+ :is(#kinBox,#meridianBox,#trueBox,#primeBox) .unboxFrame>svg{width:min(100%,47svh)}
+ :is(#kinBox,#meridianBox,#trueBox,#primeBox) h3{font-size:clamp(24px,7.6vw,36px)}
+ :is(#kinBox,#meridianBox,#trueBox,#primeBox) small{font-size:11px}
+}
+@media(max-width:760px) and (min-height:521px) and (prefers-reduced-motion:no-preference){
+ .kin #kinBox,.prime #primeBox,.mineral #trueBox,.meridian #meridianBox{height:240svh}
+}
+@media(min-width:761px){:is(#kinBox,#meridianBox,#trueBox,#primeBox) .unboxFrame:nth-child(2) h3{font-size:min(4vw,7svh)}}
+
+#primeBox em,#meridianBox em{display:block;color:#e4c99a}
+#meridianBox .unboxFrame{background:#03070d}
+#meridianBox:not([data-finish="meridian-polar"]) .leather,
+#meridianBox:not([data-finish="meridian-eclipse"]) .steel{display:none}
+#trueBox em{display:block;color:#e4c99a}
+#trueBox[data-finish="true-sand"] .alternate{display:none}
+#trueBox .alternate>image{filter:grayscale(1) brightness(.95)}
+#trueBox[data-finish="true-onyx"] .alternate>image{filter:grayscale(1) brightness(.66)}
+
+#primeBox:not([data-finish="prime-thames"]) .blueStrap{display:none}
